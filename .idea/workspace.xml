@@ -4,7 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0315546e-fef6-45c3-9511-14a4f1ef4f7b" name="Changes" comment="" />
+    <list default="true" id="0315546e-fef6-45c3-9511-14a4f1ef4f7b" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day2/Day2.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day2/Day2.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day2/file.txt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day2/file.txt" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -76,57 +80,57 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Gradle.AdventDayOfCode2020 [build].executor": "Run",
-    "Gradle.AdventDayOfCode2020 [check].executor": "Run",
-    "Gradle.AdventDayOfCode2020 [run].executor": "Run",
-    "Gradle.AdventDayOfCode2020:app [:app:DayThree.main()].executor": "Run",
-    "Gradle.AdventDayOfCode2020:app [:app:yeartwenty.day3.DayThree.main()].executor": "Run",
-    "Gradle.AdventDayOfCode2020:app [:app:yeartwenty.dayeleven.DayElevenJavaVersion.main()].executor": "Run",
-    "Gradle.AdventDayOfCode2020:app [:app:yeartwenty.dayfive.BinaryBoarding.main()].executor": "Run",
-    "Gradle.AdventDayOfCode2020:app [:app:yeartwenty.dayfour.DayFour.main()].executor": "Run",
-    "Gradle.AdventDayOfCode2020:app [:app:yeartwenty.daynine.DayNineJava.main()].executor": "Run",
-    "Gradle.AdventDayOfCode2020:app [:app:yeartwenty.dayone.DayOne.main()].executor": "Run",
-    "Gradle.AdventDayOfCode2020:app [:app:yeartwenty.daythree.DayThree.main()].executor": "Run",
-    "Gradle.AdventDayOfCode2020:app [:app:yeartwenty.daytwo.DayTwo.main()].executor": "Run",
-    "Gradle.AdventDayOfCode2020:app [:app:yeartwenty.fifteen.TurnNumbers.main()].executor": "Run",
-    "Gradle.Build AdventDayOfCode2020.executor": "Run",
-    "Kotlin.Day10Kt.executor": "Run",
-    "Kotlin.Day11Kt.executor": "Run",
-    "Kotlin.Day12Kt.executor": "Run",
-    "Kotlin.Day18Kt.executor": "Run",
-    "Kotlin.Day1Kt (1).executor": "Run",
-    "Kotlin.Day1Kt.executor": "Run",
-    "Kotlin.Day20Kt.executor": "Run",
-    "Kotlin.Day23Kt.executor": "Run",
-    "Kotlin.Day2Kt.executor": "Run",
-    "Kotlin.Day3Kt.executor": "Run",
-    "Kotlin.Day4Kt.executor": "Run",
-    "Kotlin.Day5Kt.executor": "Run",
-    "Kotlin.Day6Kt.executor": "Run",
-    "Kotlin.Day7Kt.executor": "Run",
-    "Kotlin.Day8Kt.executor": "Run",
-    "Kotlin.Day9Kt.executor": "Run",
-    "Kotlin.DayEightKt.executor": "Run",
-    "Kotlin.DayFifteenKt.executor": "Run",
-    "Kotlin.DayFourKt.executor": "Run",
-    "Kotlin.DayOneKVKt.executor": "Run",
-    "Kotlin.DaySeventeenKt.executor": "Run",
-    "Kotlin.DayThreeKTKt.executor": "Run",
-    "Kotlin.DayTwelveKt.executor": "Run",
-    "Kotlin.DayeightKt.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "2026/day-2",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/prince/Desktop/AdventDayOfCode2020/app/src/main/kotlin/twenty6",
-    "project.structure.last.edited": "Global Libraries",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "reference.settingsdialog.project.gradle"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Gradle.AdventDayOfCode2020 [build].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AdventDayOfCode2020 [check].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AdventDayOfCode2020 [run].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AdventDayOfCode2020:app [:app:DayThree.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AdventDayOfCode2020:app [:app:yeartwenty.day3.DayThree.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AdventDayOfCode2020:app [:app:yeartwenty.dayeleven.DayElevenJavaVersion.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AdventDayOfCode2020:app [:app:yeartwenty.dayfive.BinaryBoarding.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AdventDayOfCode2020:app [:app:yeartwenty.dayfour.DayFour.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AdventDayOfCode2020:app [:app:yeartwenty.daynine.DayNineJava.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AdventDayOfCode2020:app [:app:yeartwenty.dayone.DayOne.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AdventDayOfCode2020:app [:app:yeartwenty.daythree.DayThree.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AdventDayOfCode2020:app [:app:yeartwenty.daytwo.DayTwo.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AdventDayOfCode2020:app [:app:yeartwenty.fifteen.TurnNumbers.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Build AdventDayOfCode2020.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Day10Kt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Day11Kt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Day12Kt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Day18Kt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Day1Kt (1).executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Day1Kt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Day20Kt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Day23Kt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Day2Kt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Day3Kt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Day4Kt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Day5Kt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Day6Kt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Day7Kt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Day8Kt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Day9Kt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.DayEightKt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.DayFifteenKt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.DayFourKt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.DayOneKVKt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.DaySeventeenKt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.DayThreeKTKt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.DayTwelveKt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.DayeightKt.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;2026/day-2&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/prince/Desktop/AdventDayOfCode2020/app/src/main/kotlin/twenty6&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Global Libraries&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settingsdialog.project.gradle&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/app/src/main/kotlin/twenty6" />
@@ -149,7 +153,7 @@
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager" selected="Kotlin.Day1Kt (1)">
+  <component name="RunManager" selected="Kotlin.Day2Kt">
     <configuration name="DayElevenJavaVersion" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="yeartwenty.dayeleven.DayElevenJavaVersion" />
       <module name="AdventDayOfCode2020.app.main" />
@@ -172,6 +176,13 @@
     </configuration>
     <configuration name="Day1Kt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="twenty5.day1.Day1Kt" />
+      <module name="AdventDayOfCode2020.app.main" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Day2Kt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="twenty6.day2.Day2Kt" />
       <module name="AdventDayOfCode2020.app.main" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -204,12 +215,14 @@
     <list>
       <item itemvalue="Application.DayElevenJavaVersion" />
       <item itemvalue="Kotlin.DayEightKt" />
+      <item itemvalue="Kotlin.Day2Kt" />
       <item itemvalue="Kotlin.Day1Kt (1)" />
       <item itemvalue="Kotlin.Day1Kt" />
       <item itemvalue="Kotlin.DayFifteenKt" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Kotlin.Day2Kt" />
         <item itemvalue="Kotlin.Day1Kt (1)" />
         <item itemvalue="Kotlin.Day1Kt" />
         <item itemvalue="Kotlin.DayFifteenKt" />
