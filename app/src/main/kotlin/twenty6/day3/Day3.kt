@@ -2,7 +2,6 @@ package twenty6.day3
 
 import AOCPuzzle
 import org.aoc.utils.readInput
-import utils.Direction
 import utils.getValueOf
 import utils.isValid
 
@@ -14,14 +13,22 @@ private fun main() {
 }
 
 private object Day3 : AOCPuzzle {
+    val points = buildList {
+        quizInput.mapIndexed { row, line ->
+            line.forEachIndexed { col, item ->
+                if (item == '#') {
+                    add(col to row)
+                }
+            }
+        }
+    }
+
     override fun part1(): Long {
         var total = 0L
         for (r in quizInput.indices) {
             loop@ for (c in quizInput[r].indices) {
                 if(quizInput[r][c] == '.') continue
                 if (quizInput[r][c] == '#') {
-//                    println("$r,$c")
-//                    println(total)
                     var down =  r + 1 to  c
                     var downRight =  r +1 to c + 1
                     var right =  r to  c + 1
@@ -32,8 +39,6 @@ private object Day3 : AOCPuzzle {
                             val rightValue = quizInput.getValueOf(right.first, right.second)
                             val downRightValue = quizInput.getValueOf(downRight.first, downRight.second)
                             val allTrees = downValue == '#' && rightValue == '#' && downRightValue == '#'
-//                            val equiDistant =
-//                                (down.second == c && right.second == downRight.second) && (down.first == downRight.first && r == right.first)
                             if (allTrees ) {
                                 total++
                             }
@@ -44,25 +49,41 @@ private object Day3 : AOCPuzzle {
                         downRight =  downRight.first +1 to downRight.second + 1
                         right =  right.first to  right.second + 1
                         isValid = isValid(down, quizInput) && isValid(right, quizInput) && isValid(downRight, quizInput)
-
-//                        down = Direction.DOWN.y + r to Direction.DOWN.x + c
-//                        downRight = Direction.DOWN_RIGHT.y + r to Direction.DOWN_RIGHT.x + c
-//                        right = Direction.RIGHT.y + r to Direction.RIGHT.x + c
                     }
                 }
             }
         }
+
         return total
     }
 
-    fun isValid(point: Pair<Int, Int>) =
-        point.first in quizInput.indices && point.second in quizInput[point.first].indices
-
 
     override fun part2(): Long {
-        return 0L
+        var total = 0L
+        for (p1 in points.indices) {
+            val (x1, y1) = points[p1]
+            for (p2 in (p1 + 1)..points.lastIndex) {
+                val (x2, y2) = points[p2]
+                val dx = x2 - x1
+                val dy = y2 - y1
+
+                // rotate (dx, dy) by +90 degrees -> -dy, dx
+                val c1 = (x1 - dy) to (y1 + dx)
+                val d1 = (x2 - dy) to (y2 + dx)
+                if(c1 in points && d1 in points){
+                    total++
+                }
+
+                // rotate (dx, dy) by -90 degrees -> dy, -dx
+                val c2 = (x1 + dy) to (y1 - dx)
+                val d2 = (x2 + dy) to (y2 - dx)
+                if(c2 in points && d2 in points){
+                    total++
+                }
+            }
+        }
+
+        // Each of the 4 edges of a square is visited once across all pairs, so divided by 4!
+        return total / 4
     }
 }
-
-// a square is 4 trees equi distant to each other in direction wise
-//

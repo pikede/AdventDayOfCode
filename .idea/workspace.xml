@@ -5,12 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0315546e-fef6-45c3-9511-14a4f1ef4f7b" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day3/Day3.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day3/file.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day2/Day2.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day2/Day2.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/daythree/Day3.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/daythree/file.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day3/Day3.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day3/Day3.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day3/file.txt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day3/file.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/kotlin/utils/Math.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/kotlin/utils/Math.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

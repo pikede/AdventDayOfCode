@@ -1,6 +1,7 @@
 package utils
 
 import java.math.BigInteger
+import kotlin.math.pow
 
 inline fun <T, R : Comparable<R>> Iterable<T>.maxOf(selector: (T) -> R): R {
     val iterator = iterator()
@@ -37,3 +38,5 @@ private fun getHCF(first: Long, second: Long): Long {
     }
     return a
 }
+
+fun Int.pow(power: Int) = this.toDouble().pow(power.toDouble()).toInt()
