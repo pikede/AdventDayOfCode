@@ -31,7 +31,9 @@ private object Day2 : AOCPuzzle {
     }
 
     override fun part2(): Int {
-        val reorderedString = quizInput[0].toList().sortedBy { "rvbgyo".indexOf(it) }.joinToString("")
+        // valid very large distances are rvbgyo, rvbygo
+        val reorderedString = quizInput[0].toList().sortedBy { "rvbygo".indexOf(it) }.joinToString("")
+        println(reorderedString)
         return calculateDistance(reorderedString)
     }
 }

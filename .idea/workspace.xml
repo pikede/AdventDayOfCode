@@ -5,7 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0315546e-fef6-45c3-9511-14a4f1ef4f7b" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day3/Day3.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day3/file.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day2/Day2.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day2/Day2.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/daythree/Day3.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/daythree/file.txt" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -120,9 +125,9 @@
     &quot;Kotlin.DayeightKt.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;2026/day-2&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;2026-day-3&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/prince/Desktop/AdventDayOfCode2020/app/src/main/kotlin/twenty6&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/prince/Desktop/AdventDayOfCode2020/app/src/main/kotlin/twenty6/daythree&quot;,
     &quot;project.structure.last.edited&quot;: &quot;Global Libraries&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
@@ -131,11 +136,11 @@
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/app/src/main/kotlin/twenty6/daythree" />
       <recent name="$PROJECT_DIR$/app/src/main/kotlin/twenty6" />
       <recent name="$PROJECT_DIR$/app/src/main/java" />
       <recent name="$PROJECT_DIR$" />
       <recent name="$PROJECT_DIR$/app/src/main/kotlin/twenty5/day11" />
-      <recent name="$PROJECT_DIR$/app/src/main/kotlin" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/app/src/main/java/yeartwenty/day3" />
@@ -151,20 +156,7 @@
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager" selected="Kotlin.Day2Kt">
-    <configuration name="DayElevenJavaVersion" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="yeartwenty.dayeleven.DayElevenJavaVersion" />
-      <module name="AdventDayOfCode2020.app.main" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="yeartwenty.dayeleven.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
+  <component name="RunManager" selected="Kotlin.Day3Kt">
     <configuration name="Day1Kt (1)" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="twenty6.day1.Day1Kt" />
       <module name="AdventDayOfCode2020.app.main" />
@@ -181,6 +173,13 @@
     </configuration>
     <configuration name="Day2Kt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="twenty6.day2.Day2Kt" />
+      <module name="AdventDayOfCode2020.app.main" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Day3Kt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="twenty6.day3.Day3Kt" />
       <module name="AdventDayOfCode2020.app.main" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -211,8 +210,8 @@
       <method v="2" />
     </configuration>
     <list>
-      <item itemvalue="Application.DayElevenJavaVersion" />
       <item itemvalue="Kotlin.DayEightKt" />
+      <item itemvalue="Kotlin.Day3Kt" />
       <item itemvalue="Kotlin.Day2Kt" />
       <item itemvalue="Kotlin.Day1Kt (1)" />
       <item itemvalue="Kotlin.Day1Kt" />
@@ -220,11 +219,11 @@
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Kotlin.Day3Kt" />
         <item itemvalue="Kotlin.Day2Kt" />
         <item itemvalue="Kotlin.Day1Kt (1)" />
         <item itemvalue="Kotlin.Day1Kt" />
         <item itemvalue="Kotlin.DayFifteenKt" />
-        <item itemvalue="Application.DayElevenJavaVersion" />
       </list>
     </recent_temporary>
   </component>
