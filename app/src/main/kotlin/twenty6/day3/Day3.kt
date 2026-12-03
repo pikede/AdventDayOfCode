@@ -9,7 +9,7 @@ private val quizInput = readInput("twenty6/day3/file").toMutableList()
 
 private fun main() {
     println(Day3.part1())   // 277
-    println(Day3.part2())  //
+    println(Day3.part2())  //  1103 (needed help)
 }
 
 private object Day3 : AOCPuzzle {
