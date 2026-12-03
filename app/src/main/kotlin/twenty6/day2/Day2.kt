@@ -7,38 +7,31 @@ private val quizInput = readInput("twenty6/day2/file")
 
 private fun main() {
     println(Day2.part1()) // 3604
-    println(Day2.part2()) //
+    println(Day2.part2()) // 5965
 }
 
 private object Day2 : AOCPuzzle {
-    val colors = charArrayOf('r', 'o', 'y', 'g', 'b', 'v')
-
-    override fun part1(): Long {
-        var index = 0
-        var total = 0L
-        var distance = 0
-        for (targetColor in quizInput[0]) {
-            if (index == colors.size) index = 0
-            while (index in colors.indices) {
-                if (targetColor != colors[index]) {
-                    index++
-                    distance++
-                } else {
-                    total += distance
-                    distance++
-                    index++
-                    println("$targetColor is $distance")
-                    if (index == colors.size) index = 0
-                    break
-                }
-                if (index == colors.size) index = 0
-            }
-            distance = 1
-        }
-        return total
+    override fun part1(): Int {
+        return calculateDistance(quizInput[0])
     }
 
-    override fun part2(): Long {
-        return 0
+    private fun calculateDistance(input: String): Int{
+        val pattern = "roygbv"
+        var currentPosChar = 'r'
+        return input.sumOf { nextChar ->
+            val currentPos = pattern.lastIndexOf(currentPosChar)
+            val nextPos = pattern.lastIndexOf(nextChar)
+            currentPosChar = nextChar
+            if(nextPos <= currentPos){
+                nextPos - currentPos + pattern.length
+            } else {
+                nextPos - currentPos
+            }
+        }
+    }
+
+    override fun part2(): Int {
+        val reorderedString = quizInput[0].toList().sortedBy { "rvbgyo".indexOf(it) }.joinToString("")
+        return calculateDistance(reorderedString)
     }
 }
