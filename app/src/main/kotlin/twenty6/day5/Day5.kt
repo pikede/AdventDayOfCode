@@ -1,0 +1,104 @@
+package twenty6.day5
+
+import AOCPuzzle
+import org.aoc.utils.readInput
+
+private val quizInput = readInput("twenty6/day5/file")
+
+private fun main() {
+    println(Day5.part1()) // 26346
+    println(Day5.part2()) //
+}
+
+private object Day5 : AOCPuzzle {
+    val combinations = mutableSetOf<MutableList<String>>()
+    val usableInput = quizInput[0].split(" ")
+
+    override fun part1(): Int {
+        buildCombinations(mutableListOf())
+        val foundNumbers = mutableSetOf(0)
+
+        combinations.forEach {
+            val resolvedValue = resolve(it)
+            if (resolvedValue !in foundNumbers) {
+                println("$resolvedValue: $it")
+                foundNumbers += resolvedValue
+            } else {
+                0
+            }
+        }
+        println(foundNumbers.sorted())
+        return foundNumbers.sum()
+    }
+
+    private fun resolve(buttons: MutableList<String>): Int {
+        var total = StringBuilder()
+        total.append(0)
+        for (i in buttons) {
+            val button = i.replace("[", "").replace("]", "")
+            when {
+                total.isEmpty() && button == "bksp" -> continue
+                button.isNumber() == true -> total.append(button)
+                total.isNotEmpty() && button[0] == '*' -> {
+                    val number = button.substring(1)
+                    val temp = total.toString().toInt() * number.toInt()
+                    total.clear()
+                    total.append(temp)
+                }
+
+                total.isNotEmpty() && button[0] == '/' -> {
+                    val number = button.substring(1)
+                    val temp = total.toString().toInt() / number.toInt()
+                    total.clear()
+                    total.append(temp)
+                }
+
+                total.isNotEmpty() && button.contains("->") -> {
+                    val (left, right) = button.split("->")
+                    val temp = total.toString().replace(left, right)
+                    total.clear()
+                    total.append(temp)
+                }
+
+                button == "bksp" -> {
+                    total.deleteCharAt(total.lastIndex)
+                }
+
+                total.isNotEmpty() && button == "oct" -> {
+                    val value = total.toString().toInt()
+                    val temp = Integer.toOctalString(value)
+                    total.clear()
+                    total.append(temp)
+                }
+            }
+        }
+        if (total.isEmpty()) return 0
+        return total.toString().toInt()
+    }
+
+    fun String.isNumber(): Boolean? {
+        return runCatching {
+            this.toInt()
+            true
+        }.onFailure {
+            false
+        }.getOrNull()
+    }
+
+    fun buildCombinations(current: MutableList<String>) {
+        if (current.size > 3) {
+            return
+        }
+        if (current.isNotEmpty()) combinations.add(current.toMutableList())
+
+        for (i in usableInput) {
+            current += i
+            buildCombinations(current)
+            current.removeLast()
+        }
+    }
+
+    override fun part2(): Int {
+        return 0
+    }
+}
