@@ -7,7 +7,7 @@ private val quizInput = readInput("twenty6/day4/file")
 
 private fun main() { // needed help
     println(Day4.part1()) // 8052
-    println(Day4.part2()) //
+    println(Day4.part2()) // 1984
 }
 
 private object Day4 : AOCPuzzle {
@@ -20,8 +20,7 @@ private object Day4 : AOCPuzzle {
             buildSet {
                 add('?')
                 addAll(barcode.asIterable())
-            }
-                .size - 1
+            }.size - 1
 
         if (distinct == 0) {
             return 1
@@ -37,16 +36,15 @@ private object Day4 : AOCPuzzle {
                             add('?')
                             groups.forEach { add(it.getOrElse(i) { '?' }) }
                         }
-                            .size - 1
 
-                    differentColors <= 1
+                    differentColors.size-1 <= 1
                 }
             ) {
                 return length
             }
         }
 
-        throw IllegalStateException("Should not be reached")
+        return Int.MAX_VALUE
     }
 
     override fun part2(): Int {
