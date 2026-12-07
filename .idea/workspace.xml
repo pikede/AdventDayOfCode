@@ -5,8 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0315546e-fef6-45c3-9511-14a4f1ef4f7b" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day6/Day6.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day6/file.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day5/Day5.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day5/Day5.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -122,9 +123,9 @@
     "Kotlin.DayeightKt.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "2026/day5",
+    "git-widget-placeholder": "2026/day6",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/prince/Desktop/AdventDayOfCode2020/app/src/main/kotlin/twenty6/day5",
+    "last_opened_file_path": "/Users/prince/Desktop/AdventDayOfCode2020/app/src/main/kotlin/twenty6/day6",
     "project.structure.last.edited": "Global Libraries",
     "project.structure.proportion": "0.0",
     "project.structure.side.proportion": "0.2",
@@ -133,11 +134,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day6" />
       <recent name="$PROJECT_DIR$/app/src/main/kotlin/twenty6/day5" />
       <recent name="$PROJECT_DIR$/app/src/main/kotlin/twenty6" />
       <recent name="$PROJECT_DIR$/app/src/main/kotlin/twenty6/daythree" />
       <recent name="$PROJECT_DIR$/app/src/main/java" />
-      <recent name="$PROJECT_DIR$" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/app/src/main/java/yeartwenty/day3" />
@@ -153,14 +154,7 @@
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager" selected="Kotlin.Day5Kt">
-    <configuration name="Day1Kt (1)" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="twenty6.day1.Day1Kt" />
-      <module name="AdventDayOfCode2020.app.main" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
+  <component name="RunManager" selected="Kotlin.Day6Kt">
     <configuration name="Day2Kt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="twenty6.day2.Day2Kt" />
       <module name="AdventDayOfCode2020.app.main" />
@@ -189,6 +183,13 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="Day6Kt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="twenty6.day6.Day6Kt" />
+      <module name="AdventDayOfCode2020.app.main" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="DayEightKt" type="JetRunConfigurationType" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="twentythree.dayEight.DayEightKt" />
       <module name="AdventDayOfCode2020.app.main" />
@@ -208,19 +209,19 @@
     </configuration>
     <list>
       <item itemvalue="Kotlin.DayEightKt" />
+      <item itemvalue="Kotlin.Day6Kt" />
       <item itemvalue="Kotlin.Day5Kt" />
       <item itemvalue="Kotlin.Day4Kt" />
       <item itemvalue="Kotlin.Day3Kt" />
       <item itemvalue="Kotlin.Day2Kt" />
-      <item itemvalue="Kotlin.Day1Kt (1)" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Kotlin.Day6Kt" />
         <item itemvalue="Kotlin.Day5Kt" />
         <item itemvalue="Kotlin.Day4Kt" />
         <item itemvalue="Kotlin.Day3Kt" />
         <item itemvalue="Kotlin.Day2Kt" />
-        <item itemvalue="Kotlin.Day1Kt (1)" />
       </list>
     </recent_temporary>
   </component>
