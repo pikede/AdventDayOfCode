@@ -21,14 +21,65 @@ private object Day5 : AOCPuzzle {
         combinations.forEach {
             val resolvedValue = resolve(it)
             if (resolvedValue !in foundNumbers) {
-                println("$resolvedValue: $it")
                 foundNumbers += resolvedValue
             } else {
                 0
             }
         }
-        println(foundNumbers.sorted())
+
         return foundNumbers.sum()
+    }
+
+    fun String.isNumber(): Boolean? {
+        return runCatching {
+            this.toInt()
+            true
+        }.onFailure {
+            false
+        }.getOrNull()
+    }
+
+    fun buildCombinations(current: MutableList<String>) {
+        if (current.size > 3) {
+            return
+        }
+        if (current.isNotEmpty()) combinations.add(current.toMutableList())
+
+        for (i in usableInput) {
+            current += i
+            buildCombinations(current)
+            current.removeLast()
+        }
+    }
+
+    override fun part2(): Int {
+        val result = mutableListOf(0)
+        val numbers = mutableSetOf(0)
+        val operations = quizInput[0].replace("[", "").replace("]", "").split(" ").map {
+            when {
+                it.length == 1 -> { n: Int -> if (n == 0) it.toInt() else n * 10 + it.toInt() }
+                it == "bksp" -> { n: Int -> n / 10 }
+                it.startsWith("*") -> { n: Int -> n * it.drop(1).toInt() }
+                it.startsWith("/") -> { n: Int -> n / it.drop(1).toInt() }
+                it == "oct" -> { n: Int -> n.toString(8).toInt() }
+                "->" in it -> { n: Int -> it.split("->").let { (a, b) -> "$n".replace(a, b).toInt() } }
+                else -> error("Unknown operation: $it")
+            }
+        }
+
+        while (result.isNotEmpty()) {
+            val current = result.removeFirst()
+            operations.map{ operation -> operation(current) }
+                .filter { it < 10000 }
+                .forEach { numberReached ->
+                    if (numberReached !in numbers) {
+                        result += numberReached
+                        numbers += numberReached
+                    }
+                }
+        }
+
+        return numbers.sum()
     }
 
     private fun resolve(buttons: MutableList<String>): Int {
@@ -74,31 +125,5 @@ private object Day5 : AOCPuzzle {
         }
         if (total.isEmpty()) return 0
         return total.toString().toInt()
-    }
-
-    fun String.isNumber(): Boolean? {
-        return runCatching {
-            this.toInt()
-            true
-        }.onFailure {
-            false
-        }.getOrNull()
-    }
-
-    fun buildCombinations(current: MutableList<String>) {
-        if (current.size > 3) {
-            return
-        }
-        if (current.isNotEmpty()) combinations.add(current.toMutableList())
-
-        for (i in usableInput) {
-            current += i
-            buildCombinations(current)
-            current.removeLast()
-        }
-    }
-
-    override fun part2(): Int {
-        return 0
     }
 }
