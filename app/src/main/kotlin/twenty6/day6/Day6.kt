@@ -16,7 +16,7 @@ private object Day6 : AOCPuzzle {
 
     init {
         quizInput.forEach { line ->
-            val (originString, destinations) = line.split("-")
+            val (originString, destinations) = line.split("-", limit = 2)
             val locations = destinations.split(",").map { it.toInt() }
             val origin = originString.toInt()
             graph[origin] = graph.getOrDefault(origin, mutableListOf()).also { it.addAll(locations) }
@@ -57,14 +57,6 @@ private object Day6 : AOCPuzzle {
             count++
         }
         return count
-    }
-
-    fun checkLocationDFS(start: Int, visited: MutableSet<Int>) {
-        if (start in visited) return
-        visited += start
-        graph[start]?.forEach { nextLocation ->
-            checkLocationDFS(nextLocation, visited)
-        }
     }
 
     override fun part2(): Any {
