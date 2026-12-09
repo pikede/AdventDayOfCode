@@ -6,11 +6,11 @@ import org.aoc.utils.readInput
 private val quizInput = readInput("twenty6/day7/file")
 
 private fun main() {
-    println(Day6.part1()) // 15286,14726
-    println(Day6.part2()) //
+    println(Day7.part1()) // 15286,14726
+    println(Day7.part2()) //
 }
 
-private object Day6 : AOCPuzzle {
+private object Day7 : AOCPuzzle {
     val graph = mutableMapOf<String, Point>()
 
     init {
