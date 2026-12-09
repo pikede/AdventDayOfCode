@@ -36,51 +36,144 @@ private object Day8 : AOCPuzzle {
         return sb.toString().substring(startsAt - 1, startsAt - 1 + length) // -1 is to account for 0 index
     }
 
+    /**
+     * Returns the total number of characters after generating
+     * the specified number of blocks.
+     *
+     * Each generated block has an incrementally increasing length:
+     * 1 + 2 + 3 + ... + blockNumber.
+     */
+    private fun getTotalGeneratedLength(
+        seedLength: Long,
+        blockNumber: Long
+    ): Long {
+        return seedLength + (blockNumber * (blockNumber + 1) / 2)
+    }
+
+    /**
+     * Finds the generated block containing a 1-based character position.
+     *
+     * Uses binary search instead of generating preceding blocks.
+     */
+    private fun findBlockContaining(
+        position: Long,
+        seedLength: Long
+    ): Long {
+        var low = 1L
+        var high = 1L
+
+        // Find an upper boundary for the binary search.
+        while (getTotalGeneratedLength(seedLength, high) < position) {
+            high *= 2
+        }
+
+        // Find the first block whose ending position includes the target.
+        while (low < high) {
+            val middle = low + (high - low) / 2
+
+            if (getTotalGeneratedLength(seedLength, middle) >= position) {
+                high = middle
+            } else {
+                low = middle + 1
+            }
+        }
+
+        return low
+    }
+
+    /**
+     * Retrieves a character at a 1-based position without
+     * generating the string preceding that position.
+     *
+     * Each lookup traces the character backwards through
+     * the reversed source blocks until reaching the seed.
+     */
+    private fun getCharacterAt(
+        position: Long,
+        seed: String
+    ): Char {
+        var currentPosition = position
+        val seedLength = seed.length.toLong()
+
+        while (currentPosition > seedLength) {
+
+            // Identify which generated block contains this character.
+            val blockNumber = findBlockContaining(
+                position = currentPosition,
+                seedLength = seedLength
+            )
+
+            // Calculate where this block begins in the generated string.
+            val previousLength = getTotalGeneratedLength(
+                seedLength = seedLength,
+                blockNumber = blockNumber - 1
+            )
+
+            // Find the character's zero-based offset within the block.
+            val offsetWithinBlock = currentPosition - previousLength - 1
+
+            /*
+             * Original algorithm:
+             *
+             * val next = sb.substring(index, index + current).reversed()
+             *
+             * At block k:
+             * index = k - 1
+             * current = k
+             *
+             * Reversal maps the requested character back to:
+             *
+             * sourcePosition = 2 * k - 1 - offset
+             *
+             * Positions here are 1-based.
+             */
+            currentPosition =
+                2 * blockNumber - 1 - offsetWithinBlock
+        }
+
+        // The character ultimately comes from the original seed.
+        return seed[(currentPosition - 1).toInt()]
+    }
+
+    /**
+     * Returns a portion of the generated password sequence.
+     *
+     * startsAt is 1-based.
+     * outputLength determines the number of characters returned.
+     */
     private fun getThePasswordFor(
         startsAt: Long,
-        outputLength: Int
+        outputLength: Int,
+        seed: String = SEED
     ): String {
-        require(startsAt >= 1L)
-        require(outputLength >= 0)
-
-        val seedLength = SEED.length.toLong()
-
-        fun totalLength(k: Long): Long =
-            seedLength + k * (k + 1) / 2
-
-        fun charAt(position: Long): Char {
-            var p = position
-
-            while (p > seedLength) {
-                // Find the first block whose end includes p.
-                var low = 1L
-                var high = 1L
-
-                while (totalLength(high) < p) {
-                    high *= 2
-                }
-
-                while (low < high) {
-                    val mid = low + (high - low) / 2
-                    if (totalLength(mid) >= p) high = mid
-                    else low = mid + 1
-                }
-
-                val k = low
-                val blockStart = totalLength(k - 1) + 1
-                val offset = p - blockStart
-
-                // Reverse mapping:
-                // source index = (k - 1) + (k - 1 - offset)
-                p = 2 * k - 2 - offset + 1
-            }
-
-            return SEED[(p - 1).toInt()]
+        // for sanity
+        require(startsAt >= 1L) {
+            "startsAt must be positive"
         }
+
+        // for sanity
+        require(outputLength >= 0) {
+            "outputLength cannot be negative"
+        }
+
+        // for sanity
+        require(seed.length >= 2) {
+            "Seed must contain at least 2 characters"
+        }
+
+        if (outputLength == 0) return ""
+
+        // Check for Long overflow before calculating character positions.
+        Math.addExact(startsAt, outputLength.toLong() - 1L)
 
         return buildString(outputLength) {
             repeat(outputLength) { offset ->
-                append(charAt(startsAt + offset))
+                append(
+                    getCharacterAt(
+                        position = startsAt + offset,
+                        seed = seed
+                    )
+                )
             }
         }
     }
