@@ -6,7 +6,7 @@ import org.aoc.utils.readInput
 private val quizInput = readInput("twenty6/day7/file")
 
 private fun main() {
-    println(Day6.part1()) //
+    println(Day6.part1()) // 15286,14726
     println(Day6.part2()) //
 }
 
@@ -38,7 +38,7 @@ private object Day6 : AOCPuzzle {
             checkLocationDFS(start = it.key, visited)
         }
 
-        return graph["SHOVEL"] ?: "Not found"
+        return graph["SHOVEL"]!!.getCoordinates() ?: "Not found"
     }
 
     /*fun checkLocationBFS(start: Int): Int {
