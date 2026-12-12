@@ -7,7 +7,7 @@ private val quizInput = readInput("twenty6/day10/file")
 
 private fun main() {
     println(Day10.part1()) // 36457574400
-    println(Day10.part2()) // 27 * 24 * 32 * 68* 529 => 745915392
+    println(Day10.part2()) // 27 * 24 * 32 * 68* 529 => 745915392 *******
 }
 
 private object Day10 : AOCPuzzle {
