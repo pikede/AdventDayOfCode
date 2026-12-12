@@ -67,11 +67,13 @@ private object Day11 : AOCPuzzle {
         }
     }
 
+    // Represents an inclusive range of possible unsigned Long values.
     private data class Range(
         val lo: BigInteger,
         val hi: BigInteger
     )
 
+    // Stores a parsed operation and its optional condition.
     private data class Instruction(
         val constant: BigInteger,
         val transform: Char,
@@ -79,9 +81,11 @@ private object Day11 : AOCPuzzle {
         val threshold: BigInteger?
     )
 
+    // Converts signed Long values to their unsigned 64-bit representation.
     private fun signedToUnsigned(value: BigInteger): BigInteger =
         (value - LONG_MIN).mod(MOD)
 
+    // Parses instructions once, avoiding string operations during solving.
     private fun parseInstructions(): List<Instruction> {
         return quizInput.map { line ->
             val index = line.indexOf("= ")
@@ -107,13 +111,14 @@ private object Day11 : AOCPuzzle {
             }
 
             val parts = operation.trim().split(Regex("\\s+"))
-
             val leftIsAcc = parts[0] == "acc"
 
+            // Keep the non-accumulator operand.
             val constant = BigInteger(
                 if (leftIsAcc) parts[2] else parts[0]
             ).mod(MOD)
 
+            // 'r' represents constant - acc.
             val transform = when {
                 leftIsAcc && parts[1] == "+" -> '+'
                 leftIsAcc && parts[1] == "-" -> '-'
@@ -132,14 +137,15 @@ private object Day11 : AOCPuzzle {
             }
 
             Instruction(
-                constant = constant,
-                transform = transform,
-                condition = condition,
-                threshold = threshold
+                constant,
+                transform,
+                condition,
+                threshold
             )
         }
     }
 
+    // Sorts ranges and merges overlapping or adjacent intervals.
     private fun normalize(input: List<Range>): List<Range> {
         if (input.isEmpty()) return emptyList()
 
@@ -166,6 +172,7 @@ private object Day11 : AOCPuzzle {
         return result
     }
 
+    // Returns only the portions shared by two sets of ranges.
     private fun intersect(
         first: List<Range>,
         second: List<Range>
@@ -186,29 +193,25 @@ private object Day11 : AOCPuzzle {
                 result.add(Range(lo, hi))
             }
 
-            if (a.hi < b.hi) {
-                i++
-            } else {
-                j++
-            }
+            if (a.hi < b.hi) i++ else j++
         }
 
         return result
     }
 
+    // Adds a constant to every value, wrapping at 64 bits.
     private fun shiftRanges(
         ranges: List<Range>,
         delta: BigInteger
     ): List<Range> {
         val result = ArrayList<Range>()
-
         val shift = delta.mod(MOD)
 
         for (range in ranges) {
             val start = (range.lo + shift).mod(MOD)
-            val length = range.hi - range.lo
-            val end = start + length
+            val end = start + range.hi - range.lo
 
+            // Split ranges that wrap around the unsigned boundary.
             if (end < MOD) {
                 result.add(Range(start, end))
             } else {
@@ -220,6 +223,7 @@ private object Day11 : AOCPuzzle {
         return normalize(result)
     }
 
+    // Reverses the operation constant - acc.
     private fun reflectRanges(
         ranges: List<Range>,
         constant: BigInteger
@@ -228,8 +232,7 @@ private object Day11 : AOCPuzzle {
 
         for (range in ranges) {
             val start = (constant - range.hi).mod(MOD)
-            val length = range.hi - range.lo
-            val end = start + length
+            val end = start + range.hi - range.lo
 
             if (end < MOD) {
                 result.add(Range(start, end))
@@ -242,66 +245,54 @@ private object Day11 : AOCPuzzle {
         return normalize(result)
     }
 
+    // Finds all previous values that could produce the target ranges.
     private fun reverseInstruction(
         target: List<Range>,
         instruction: Instruction
     ): List<Range> {
 
-        val condition = instruction.condition
-        val threshold = instruction.threshold
-
+        // Separate values where the condition passes and fails.
         val inside: List<Range>
         val outside: List<Range>
 
-        when (condition) {
+        when (instruction.condition) {
             '<' -> {
-                inside = if (threshold!! > ZERO) {
-                    listOf(Range(ZERO, threshold - ONE))
-                } else {
-                    emptyList()
-                }
+                val t = instruction.threshold!!
 
-                outside = listOf(Range(threshold, MAX))
+                inside = if (t > ZERO) {
+                    listOf(Range(ZERO, t - ONE))
+                } else emptyList()
+
+                outside = listOf(Range(t, MAX))
             }
 
             '>' -> {
-                inside = if (threshold!! < MAX) {
-                    listOf(Range(threshold + ONE, MAX))
-                } else {
-                    emptyList()
-                }
+                val t = instruction.threshold!!
 
-                outside = listOf(Range(ZERO, threshold))
+                inside = if (t < MAX) {
+                    listOf(Range(t + ONE, MAX))
+                } else emptyList()
+
+                outside = listOf(Range(ZERO, t))
             }
 
+            // Unconditional instructions always execute.
             else -> {
                 inside = listOf(Range(ZERO, MAX))
                 outside = emptyList()
             }
         }
 
-        // When the condition is false, the instruction does nothing.
         val result = ArrayList<Range>()
 
+        // A failed condition leaves the accumulator unchanged.
         result.addAll(intersect(target, outside))
 
-        // Reverse the arithmetic operation.
+        // Reverse the arithmetic operation for passing conditions.
         val reversed = when (instruction.transform) {
-            '+' -> shiftRanges(
-                target,
-                -instruction.constant
-            )
-
-            '-' -> shiftRanges(
-                target,
-                instruction.constant
-            )
-
-            'r' -> reflectRanges(
-                target,
-                instruction.constant
-            )
-
+            '+' -> shiftRanges(target, -instruction.constant)
+            '-' -> shiftRanges(target, instruction.constant)
+            'r' -> reflectRanges(target, instruction.constant)
             else -> error("Unknown operation")
         }
 
@@ -313,7 +304,7 @@ private object Day11 : AOCPuzzle {
     override fun part2(): Any {
         val instructions = parseInstructions()
 
-        // Final accumulator must equal 2026.
+        // Start with the required final accumulator value.
         var possible = listOf(
             Range(
                 signedToUnsigned(TARGET),
@@ -321,20 +312,16 @@ private object Day11 : AOCPuzzle {
             )
         )
 
-        // Work backwards through the instructions.
+        // Work backwards, finding valid inputs for each instruction.
         for (instruction in instructions.asReversed()) {
-            possible = reverseInstruction(
-                possible,
-                instruction
-            )
+            possible = reverseInstruction(possible, instruction)
 
             if (possible.isEmpty()) return ZERO
         }
 
-        // Count every possible initial Long value.
+        // Count all valid starting Long values.
         return possible.fold(ZERO) { total, range ->
             total + range.hi - range.lo + ONE
         }
     }
-
 }
